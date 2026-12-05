@@ -1,0 +1,16 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hand in the entry
+        run: |
+          mkdir -p out
+          MAKEFUN_OUTPUT_DIR=out node main.ts
+          test -f out/dossier.json
+          test -f out/game/index.html
