@@ -1,0 +1,197 @@
+/* FARLIGHT — cockpit styling. Dark glass panels over a live starfield. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #02040a; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8f1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  background: #04060f;
+  overflow: hidden;
+}
+#game { display: block; width: 100%; height: 100%; }
+
+.panel {
+  background: rgba(6, 12, 26, 0.72);
+  border: 1px solid rgba(140, 180, 230, 0.25);
+  border-radius: 8px;
+  backdrop-filter: blur(2px);
+}
+#topbar {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  pointer-events: none;
+}
+#ship-panel { flex: 1.2; padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+#mission-panel { flex: 1.4; padding: 8px 12px; text-align: center; }
+#clock-panel { flex: 0.8; padding: 8px 12px; text-align: right; display: flex; flex-direction: column; justify-content: center; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-label { font-size: 11px; letter-spacing: 0.12em; color: #9db8d8; width: 38px; }
+.bar { flex: 1; height: 10px; background: rgba(255, 255, 255, 0.12); border-radius: 5px; overflow: hidden; }
+.bar.slim { height: 7px; margin: 4px 0; }
+.bar-fill { height: 100%; border-radius: 5px; transition: width 0.2s ease; }
+.bar-fill.fuel { background: linear-gradient(90deg, #2fa8ff, #7dc8ff); }
+.bar-fill.hull { background: linear-gradient(90deg, #37d67a, #7dffa8); }
+.bar-fill.science { background: linear-gradient(90deg, #8a7bd8, #c9b8ff); }
+.bar-fill.low { background: linear-gradient(90deg, #ff9a3d, #ffc44d); }
+.bar-fill.critical { background: linear-gradient(90deg, #ff4d4d, #ff9a3d); }
+.bar-value { font-size: 11px; color: #c9d8ec; min-width: 62px; text-align: right; }
+#science-text { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+#objective-text { font-size: 11px; color: #9db8d8; }
+#credits-text { font-size: 16px; font-weight: 700; color: #ffd166; }
+#time-text { font-size: 12px; color: #9db8d8; }
+
+#flare-warning {
+  position: absolute;
+  top: 76px; left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  background: rgba(120, 20, 10, 0.85);
+  border: 1px solid #ff6b4d;
+  border-radius: 6px;
+  color: #ffe1d6;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#flare-warning.show { opacity: 1; }
+
+#banner {
+  position: absolute;
+  top: 34%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+}
+#banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#banner strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: 0.14em;
+  color: #7dffa8;
+  text-shadow: 0 0 18px rgba(125, 255, 168, 0.6);
+}
+#banner span { display: block; margin-top: 6px; font-size: 14px; color: #d5e5ff; }
+
+#log-panel {
+  position: absolute;
+  top: 76px; right: 10px;
+  width: 264px;
+  max-height: 46%;
+  padding: 10px 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.log-title { font-size: 11px; letter-spacing: 0.16em; color: #9db8d8; margin-bottom: 8px; }
+.log-entry { margin-bottom: 9px; font-size: 12px; line-height: 1.35; }
+.log-entry .log-time { display: block; font-size: 10px; color: #7d95b5; letter-spacing: 0.08em; }
+.log-entry strong { display: block; color: #bfe3ff; font-size: 12px; }
+.log-entry span:last-child { color: #a9bed6; }
+
+#minimap-wrap {
+  position: absolute;
+  left: 10px; bottom: 44px;
+  padding: 6px;
+  pointer-events: none;
+}
+#minimap { display: block; border-radius: 4px; }
+.minimap-label { text-align: center; font-size: 10px; letter-spacing: 0.16em; color: #9db8d8; margin-top: 4px; }
+
+#prompt {
+  position: absolute;
+  bottom: 12px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #c9d8ec;
+  background: rgba(6, 12, 26, 0.72);
+  border: 1px solid rgba(140, 180, 230, 0.25);
+  border-radius: 20px;
+  padding: 6px 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 10, 0.55);
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  max-width: 640px;
+  width: 88%;
+  padding: 30px 36px;
+  text-align: center;
+  background: rgba(6, 12, 26, 0.92);
+  border: 1px solid rgba(140, 180, 230, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 0 60px rgba(60, 120, 220, 0.25);
+}
+.game-kicker { font-size: 12px; letter-spacing: 0.28em; color: #7dc8ff; }
+.overlay-card h1 {
+  font-size: 64px;
+  letter-spacing: 0.18em;
+  margin: 6px 0 2px;
+  background: linear-gradient(180deg, #ffffff, #7dc8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.overlay-card h2 { font-size: 40px; letter-spacing: 0.12em; margin-bottom: 10px; }
+.tagline { font-size: 15px; color: #c9d8ec; margin-bottom: 14px; }
+.brief { font-size: 14px; line-height: 1.55; color: #a9bed6; margin-bottom: 18px; }
+.brief em { color: #bfe3ff; }
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  text-align: left;
+  font-size: 13px;
+  color: #c9d8ec;
+  margin-bottom: 20px;
+}
+.controls-grid span { color: #9db8d8; margin-left: 6px; }
+kbd {
+  background: #16263f;
+  border: 1px solid #3a5a80;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-family: inherit;
+}
+.big-button {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #04101f;
+  background: linear-gradient(180deg, #8fd8ff, #2fa8ff);
+  border: none;
+  border-radius: 8px;
+  padding: 13px 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(47, 168, 255, 0.45);
+}
+.big-button:hover { filter: brightness(1.12); }
+.hint { margin-top: 14px; font-size: 12px; color: #7d95b5; }
+.end-stats { font-size: 15px; line-height: 1.9; color: #c9d8ec; margin-bottom: 20px; }
+.end-stats div:first-child { font-size: 19px; font-weight: 700; color: #ffd166; }

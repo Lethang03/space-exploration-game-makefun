@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARLIGHT — Survey of the Veridian Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <div class="panel" id="ship-panel">
+      <div class="bar-row"><span class="bar-label">FUEL</span><div class="bar"><div id="fuel-bar" class="bar-fill fuel"></div></div><span id="fuel-text" class="bar-value">100 / 100</span></div>
+      <div class="bar-row"><span class="bar-label">HULL</span><div class="bar"><div id="hull-bar" class="bar-fill hull"></div></div><span id="hull-text" class="bar-value">100 / 100</span></div>
+    </div>
+    <div class="panel" id="mission-panel">
+      <div id="science-text">0 / 100 Science</div>
+      <div class="bar slim"><div id="science-bar" class="bar-fill science"></div></div>
+      <div id="objective-text">Survey 0/7 worlds</div>
+    </div>
+    <div class="panel" id="clock-panel">
+      <div id="credits-text">60 cr</div>
+      <div id="time-text">Sol 1 00:00</div>
+    </div>
+  </div>
+
+  <div id="flare-warning"></div>
+
+  <div id="banner"></div>
+
+  <div id="log-panel" class="panel">
+    <div class="log-title">CAPTAIN'S LOG</div>
+    <div id="log-list"></div>
+  </div>
+
+  <div id="minimap-wrap" class="panel">
+    <canvas id="minimap" width="190" height="190"></canvas>
+    <div class="minimap-label">SECTOR MAP</div>
+  </div>
+
+  <div id="prompt"></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="overlay-card">
+      <div class="game-kicker">A SURVEY OF THE VERIDIAN REACH</div>
+      <h1>FARLIGHT</h1>
+      <p class="tagline">Seven worlds. One small ship. A sector that has never been charted.</p>
+      <p class="brief">You are Captain Mara Venn of the survey skiff <em>Farlight</em>. Fly the Reach,
+        survey every world, salvage the derelict <em>Wayfarer-9</em> and chase the unknown signals.
+        Reach <strong>100 Science</strong> and the sector is yours — but thrust burns fuel,
+        the belt bites, and Veridian flares without warning.</p>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd><span>thrust (burns fuel)</span></div>
+        <div><kbd>Click</kbd><span>fly to a world or a point</span></div>
+        <div><kbd>E</kbd><span>survey / mine — hold E at an asteroid</span></div>
+        <div><kbd>Space</kbd><span>brake</span></div>
+        <div><kbd>X</kbd><span>cancel autopilot</span></div>
+        <div><kbd>P</kbd><span>pause</span> · <kbd>M</kbd><span>mute</span> · <kbd>R</kbd><span>rescue drone</span></div>
+      </div>
+      <button id="launch-button" class="big-button">LAUNCH THE FARLIGHT</button>
+      <p class="hint">Dock at Orion Gate to refuel. Scoop Helium-3 by flying close to Zephyr.</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>PAUSED</h2>
+      <p class="tagline">The Reach waits. It is very good at waiting.</p>
+      <button id="resume-button" class="big-button">RESUME</button>
+    </div>
+  </div>
+
+  <div id="victory-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 class="end-title">SECTOR CHARTED</h2>
+      <div class="end-stats"></div>
+      <button id="restart-victory" class="big-button">CHART IT AGAIN</button>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 class="end-title">SHIP LOST</h2>
+      <div class="end-stats"></div>
+      <button id="restart-gameover" class="big-button">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
