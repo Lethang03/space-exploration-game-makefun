@@ -1,8 +1,10 @@
 # FARLIGHT — Survey of the Veridian Reach
 
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Lethang03/space-exploration-game-makefun/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Lethang03/space-exploration-game-makefun/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 [![Build](https://github.com/Lethang03/space-exploration-game-makefun/actions/workflows/ci.yml/badge.svg)](https://github.com/Lethang03/space-exploration-game-makefun/actions/workflows/ci.yml)
 [![Tests](https://github.com/Lethang03/space-exploration-game-makefun/actions/workflows/test.yml/badge.svg)](https://github.com/Lethang03/space-exploration-game-makefun/actions/workflows/test.yml)
-[![Play](https://img.shields.io/badge/play-FARLIGHT-2fa8ff)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
 
 A complete, original space exploration game for the [make.fun bounty](https://make.fun/bounty/best-space-exploration-game-20261204-1200) — it plays offline in a desktop browser from its own static files, keyboard and mouse, no network requests, no libraries.
 
